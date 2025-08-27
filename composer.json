@@ -1,0 +1,20 @@
+{
+  "name": "resolution07/sample",
+  "license": "MIT",
+  "autoload": {
+    "psr-4": {
+      "Resolution07\\App\\": "src/"
+    }
+  },
+  "authors": [
+    {
+      "name": "Vladamir Mukashev"
+    }
+  ],
+  "minimum-stability": "stable",
+  "require": {
+    "monolog/monolog": "^3.9",
+    "ext-mbstring": "*",
+    "guzzlehttp/guzzle": "^7.10"
+  }
+}

@@ -1,0 +1,33 @@
+services:
+  php-fpm:
+    build:
+      context: ./docker/php-fpm
+    volumes:
+      - ./:/var/www/html
+      - ./docker/php-fpm/log:/var/log/php
+      - ./docker/php-fpm/www.conf:/usr/local/etc/php-fpm.d/www.conf
+      - ./docker/php-fpm/php.ini:/usr/local/etc/php/php.ini
+      - ./docker/php-fpm/conf.d:/usr/local/etc/php/conf.d
+    ports:
+      - "9000:9000"
+    depends_on:
+      - nginx
+    networks:
+      - lmm-chat
+
+  nginx:
+    build:
+      context: ./docker/nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./:/var/www/html
+      - ./docker/nginx/log:/var/log/nginx
+      - ./docker/nginx/config:/etc/nginx/conf.d
+    networks:
+      - lmm-chat
+
+networks:
+  lmm-chat:
+    driver: bridge
